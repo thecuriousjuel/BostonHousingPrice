@@ -55,4 +55,5 @@ if __name__ == '__main__':
     port = int(os.environ.get("PORT", os.environ.get("BOSTON_LINEAR_PORT", 6207)))
     host = os.environ.get("HOST", "127.0.0.1")
     print(f"🚀 Boston Housing Linear Regression App running on http://{host}:{port}")
-    app.run(host=host, port=port, debug=False, use_reloader=False)
+    from waitress import serve
+    serve(app, host=host, port=port, threads=4)
